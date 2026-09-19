@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 课堂管理 - 软件介绍与下载</title>
+    <style>
+        :root {
+            --primary-color: #2b7fff;
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --border-color: #e0e4e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 顶部介绍区 */
+        .hero {
+            text-align: center;
+            background-color: var(--card-bg);
+            padding: 60px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        /* 团队标识徽章 */
+        .team-badge {
+            display: inline-block;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 1.5px;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 0 0 15px 0;
+            color: #1a1a1a;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-sub);
+            max-width: 700px;
+            margin: 0 auto 20px auto;
+        }
+
+        .hero .tagline {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: #eef5ff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* 下载区域 */
+        .download-section {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(43, 127, 255, 0.3);
+        }
+
+        .download-btn:hover {
+            background-color: #1a6beb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(43, 127, 255, 0.4);
+        }
+
+        .password-container {
+            font-size: 14px;
+            color: var(--text-sub);
+            background: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .password-container code {
+            font-family: monospace;
+            font-weight: bold;
+            color: #d63384;
+            font-size: 16px;
+        }
+
+        .copy-btn {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: #eef2f6;
+            border-color: #999;
+        }
+
+        /* 核心功能区 */
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            color: var(--text-sub);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* 界面布局说明 */
+        .layout-desc {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 40px;
+        }
+
+        .layout-desc ul {
+            padding-left: 20px;
+            color: var(--text-sub);
+        }
+
+        .layout-desc li {
+            margin-bottom: 10px;
+        }
+        
+        .layout-desc strong {
+            color: var(--text-main);
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .footer .team-signature {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 16px; }
+            .download-btn { width: 80%; justify-content: center; }
+            .password-container { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 头部介绍 -->
+        <header class="hero">
+            <!-- TSAI-OS Team 2026 标识 (顶部) -->
+            <div class="team-badge">TSAI-OS TEAM 2026</div>
+            
+            <div class="tagline">局域网课堂管控 · 远程控制 · AI 辅助</div>
+            <h1>AI 课堂管理</h1>
+            <p>专为现代课堂设计的智能化机房管理工具。结合局域网扫描、SSH 远程指令与 AI 大模型能力，让教师轻松掌控每一台学生机，实现高效、智能的课堂运维。</p>
+            
+            <!-- 下载区域 -->
+            <div class="download-section">
+                <a href="https://wwaye.lanzoue.com/iUW7M491kzje" target="_blank" class="download-btn">
+                    ⬇️ 立即下载软件
+                </a>
+                <div class="password-container">
+                    <span>蓝奏云提取密码：</span>
+                    <code>hiwt</code>
+                    <button class="copy-btn" id="copyBtn" onclick="copyPassword()">复制</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 核心功能 -->
+        <h2 class="section-title">核心功能亮点</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🔍 局域网自动扫描</h3>
+                <p>支持指定网段（如 192.168.3.0/24）快速扫描，自动发现并识别局域网内的 SSH 设备，实时显示扫描进度与结果。</p>
+            </div>
+            <div class="card">
+                <h3>🖥️ 设备集中管理</h3>
+                <p>统一记录设备 IP、用户名与密码。支持一键 SSH 连接、编辑设备信息及批量选中操作，告别繁琐的单独配置。</p>
+            </div>
+            <div class="card">
+                <h3>⚡ 远程管控指令</h3>
+                <p>集成远程关机、关闭全部应用等课堂纪律管理功能。只需勾选目标设备，即可一键下发指令，维护课堂秩序。</p>
+            </div>
+            <div class="card">
+                <h3>🤖 AI 助教交互</h3>
+                <p>创新的 AI 对话面板。提问时自动附上所有 SSH 设备信息，支持自然语言指令（如：“帮我连接到学生机看看谁在用电脑”），让管理更直观。</p>
+            </div>
+        </div>
+
+        <!-- 界面布局说明 -->
+        <h2 class="section-title">界面布局解析</h2>
+        <div class="layout-desc">
+            <ul>
+                <li><strong>左侧面板 - 扫描结果：</strong>输入网段进行扫描，实时展示发现的 SSH 设备及其版本信息，支持一键“记录”到设备列表。</li>
+                <li><strong>中间面板 - 已记录设备：</strong>管理所有已保存的设备，展示地址、用户、密码。提供 SSH 快捷登录、编辑和删除操作，支持多选批量控制。</li>
+                <li><strong>右侧面板 - AI 助教：</strong>内置智能对话窗口，自动携带设备上下文信息。教师只需输入自然语言需求，AI 即可协助完成复杂的远程操作。</li>
+            </ul>
+        </div>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <!-- TSAI-OS Team 2026 标识 (底部) -->
+            <div class="team-signature">TSAI-OS TEAM 2026</div>
+            <p>AI 课堂管理 - 让技术服务于教育，让课堂管理更简单</p>
+        </footer>
+    </div>
+
+    <!-- 复制密码的脚本 -->
+    <script>
+        function copyPassword() {
+            const password = "hiwt";
+            navigator.clipboard.writeText(password).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.textContent;
+                btn.textContent = '已复制!';
+                btn.style.color = '#2b7fff';
+                btn.style.borderColor = '#2b7fff';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.color = '';
+                    btn.style.borderColor = '';
+                }, 2000);
+            }).catch(err => {
+                alert('复制失败，请手动复制密码：hiwt');
+            });
+        }
+    </script>
+</body>
+</html>
